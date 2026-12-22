@@ -1,63 +1,64 @@
 # Twiggy Genie
 
-Order from a small Twiggy demo catalog using the web Genie, REST API, or an MCP client. Genie and external MCP clients use the same cart and order tools. Safety rules are enforced in the commerce layer, so they still apply when an assistant ignores a prompt.
+Python FastAPI commerce API, authenticated Streamable HTTP MCP server, Gemini tool-calling agent and a lightweight web UI. Dataset is included under `backend/data/`. This is a prototype, not a verified competition submission.
 
-## Run locally
+## Run (Windows PowerShell)
 
-Requires Python 3.10+.
+From the repository root:
 
 ```powershell
 cd backend
-python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Open `http://localhost:8000`. The first visit creates a demo account and bearer token. You can also create one for scripts:
+Edit `.env`: replace JWT_SECRET with the generated secret, set GEMINI_API_KEY for chat, and leave ENABLE_EVAL_TOKENS=true only in the evaluation environment. Never commit `.env`. Python 3.11+ recommended.
 
 ```powershell
-curl.exe -X POST http://localhost:8000/api/eval/token `
-  -H "Content-Type: application/json" `
-  -d '{"diet":"veg","allergens":["peanuts"],"city":"Bengaluru","budget":500}'
+python -m app.seed
+uvicorn app.main:app --reload --port 8000
 ```
 
-Use the returned token with `Authorization: Bearer <token>`. Swagger docs are at `/docs`.
+- Web UI: http://127.0.0.1:8000/ui/
+- API docs: http://127.0.0.1:8000/docs
+- MCP: http://127.0.0.1:8000/mcp (Streamable HTTP, bearer token)
+- Health: http://127.0.0.1:8000/health
 
-## MCP
+Register in the UI or POST `/api/register` with email, password, diet, allergens, city, address and budget. Login via `/api/login`. Diet values: veg, jain, eggetarian, nonveg. Use `Authorization: Bearer <token>` for API and MCP requests.
 
-The stateless Streamable HTTP JSON-RPC endpoint is `http://localhost:8000/mcp`. Send `Authorization: Bearer <token>` and the MCP JSON-RPC methods `initialize`, `tools/list`, and `tools/call`. The server exposes `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, and `cancel_order`. `place_order` requires the unexpired confirmation id produced by `preview_order`; changing the cart invalidates the id. A confirmation expires after five minutes.
-
-Example tool list request:
+## Evaluation token
 
 ```powershell
-curl.exe -X POST http://localhost:8000/mcp -H "Authorization: Bearer <token>" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+$body = @{diet='veg';allergens=@('peanut');city='Mumbai';budget=500} | ConvertTo-Json
+$t = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/eval/token -ContentType 'application/json' -Body $body
+$t.token
 ```
 
-## Current implementation scope
+Each request creates a new isolated user. Enable this endpoint on the evaluator deployment; disable it on any non-evaluation deployment. Add rate limiting and HTTPS before public exposure. Use the token in your MCP client as the Authorization bearer header. Test with MCP Inspector or a compatible remote MCP client; the client must support custom bearer headers. No external client verification has been performed yet.
 
-This workspace did not contain the linked 120 restaurant / 3,000 dish archive. The app therefore seeds a clearly limited local demo catalog with six Bengaluru restaurants and representative dishes. Add the supplied dataset files under `data/` and extend `backend/app/database.py::seed` to load them before using this as a dataset evaluation submission. The catalog and simulator are local SQLite; set `TWIGGY_DB` to choose another database file.
+## Tools
 
-Implemented: signup/login and profile editing, per-user persistent bearer tokens, dietary and allergen filtering, restaurant/menu search, ETA estimate (prep time plus 12 minute local travel estimate), cart, preview/confirmation ordering, lifecycle simulator, tracking/cancel, MCP tools, and Genie chat with cart preview.
+`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`; additional `update_cart`, `clear_cart` support edits. Search filters apply to matching safe dishes. Preview returns a five-minute confirmation ID bound to user and cart; show the preview and obtain user consent before calling place_order. Above ₹2,000 the explicit `confirm_over_2000` flag is required. User budget is still enforced. The server cannot independently prove a third-party client's human consent; the client must obtain it. Genie gates placement on an actual yes message; for >₹2,000 it requires `yes confirm`.
 
-Run the local deterministic contract scenarios after starting the server with `python evals/run_evals.py`. It exercises 25 generated intents across profiles, searches, cart, preview and order placement and prints success rate, safety violations, average API calls, latency and estimated model cost. The supplied 40 intent file was not in the workspace, so these are explicitly demo scenarios rather than claimed results on the provided benchmark.
+## Evals and tests
 
-## API overview
+From repository root, with server running and Gemini key configured:
 
-- `POST /api/auth/signup`, `POST /api/auth/login`, `GET/PUT /api/profile`
-- `POST /api/eval/token` (creates a fresh profile and returns `{"token":"..."}`)
-- `GET /api/restaurants`, `GET /api/dishes`, `GET /api/restaurants/{id}/menu`
-- `GET/POST /api/cart`, `POST /api/cart/items`, `PATCH /api/cart/items/{dish_id}`, `DELETE /api/cart`
-- `POST /api/orders/preview`, `POST /api/orders/place`, `GET /api/orders`, `GET /api/orders/{id}`, `POST /api/orders/{id}/cancel`
-- `POST /api/chat`, `POST /mcp`
+```powershell
+python evals/run.py --limit 25
+cd backend
+pytest -v
+```
 
-Demo account passwords use a salted PBKDF2 digest. MCP bearer tokens are stored in the local SQLite database so eval tokens remain usable after server restart. The demo setup is intended for local use and still needs production hardening before public deployment.
+The eval runner makes live Gemini requests (cost and quota apply) and writes `evals/results.json`. Its success checks are heuristic, incomplete, and not official scores; cost is not measured. Inspect traces and failures manually. No evaluation results are preclaimed. Tests use the configured database; use a disposable SQLite file for testing.
 
-## Four day build plan
+## Limitations and next steps
 
-1. Commerce schema, seed/import, profile token flow, core REST endpoints.
-2. MCP contract, user isolation, cart validation and expiring confirmation flow.
-3. Genie chat, responsive storefront, cart preview and tracking.
-4. Load the full dataset, run the 25+ intent evals, harden hidden-test cases, and deploy.
-
-## Architecture
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for service boundaries and request flows.
+- ETA uses city-centre coordinates as a documented approximation, not actual address geocoding. Implement address geocoding or user coordinates for accurate ETA. `is_open` is the dataset's authoritative availability flag; opening hours are displayed, not enforced against wall-clock time.
+- Agent history and pending confirmation are in memory, one conversation per user, single worker only. Use persistent shared state for production. The SSE endpoint streams tool events and the final reply, not token-by-token text.
+- Natural-language constraints are partly interpreted by the LLM; a small set of explicit allergy/diet/budget phrases are also enforced in code. Extend parsing and eval coverage before relying on it. Dataset allergen metadata is not a real-world safety guarantee.
+- No bonus features or deployment configured. Add migrations, concurrency tests, rate limiting, production secrets and deployment configuration before public release.
+- Dependencies and MCP integration need verification in your environment. This package has not been end-to-end tested here.
