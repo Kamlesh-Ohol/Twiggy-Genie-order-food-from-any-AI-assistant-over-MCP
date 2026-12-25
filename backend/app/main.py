@@ -3,6 +3,7 @@ from fastapi import FastAPI, Depends
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
+from fastapi.responses import RedirectResponse
 import jwt
 from .database import Base, engine, get_db
 from .models import User
@@ -81,4 +82,9 @@ def cancel(order_id: int,db: Session=Depends(get_db),user: User=Depends(current_
 
 frontend=Path(__file__).resolve().parents[2]/'frontend'
 if frontend.exists(): app.mount('/ui',StaticFiles(directory=frontend,html=True),name='ui')
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse(url="/ui/")
+
 app.mount('/',mcp_app)

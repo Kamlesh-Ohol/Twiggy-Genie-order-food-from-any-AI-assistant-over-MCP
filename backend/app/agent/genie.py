@@ -1,6 +1,13 @@
 """Gemini function-calling agent. Pending confirmation is held server-side per user.
 Single-process demo: use Redis/database for shared state in multi-worker deployments.
 """
+
+import time
+import random
+import logging
+import httpx
+
+from fastapi import HTTPException
 import os, re, time, threading
 from types import SimpleNamespace
 from copy import copy
@@ -43,7 +50,7 @@ def declarations():
 def gemini(contents):
     key=os.getenv('GEMINI_API_KEY','')
     if not key: raise HTTPException(503,'Set GEMINI_API_KEY in backend/.env for Genie chat')
-    model=os.getenv('GEMINI_MODEL','gemini-2.5-flash')
+    model=os.getenv('GEMINI_MODEL','gemini-3.5-flash')
     url=f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
     try:
         res=httpx.post(url,headers={'x-goog-api-key':key},json={'systemInstruction':{'parts':[{'text':SYSTEM}]},'contents':contents,'tools':[{'functionDeclarations':declarations()}]},timeout=60)
@@ -121,6 +128,82 @@ def run_chat(db,user,message,generate=gemini,emit=None):
             history.append({'role':'user','parts':parts})
         state['pending']=None
         return {'reply':'I could not complete that request. Please clarify.','trace':trace,'cart':execute(db,effective,'view_cart',{})}
+
+logger = logging.getLogger(__name__)
+
+
+def request_with_retry(url, headers, payload):
+    max_attempts = 3
+
+    for attempt in range(max_attempts):
+
+        try:
+            res = httpx.post(
+                url,
+                headers=headers,
+                json=payload,
+                timeout=60
+            )
+
+            if res.status_code == 429:
+                raise HTTPException(
+                    status_code=429,
+                    detail="Gemini rate limit reached. Check API quota."
+                )
+
+            if res.status_code == 503:
+
+                if attempt == max_attempts - 1:
+                    raise HTTPException(
+                        status_code=503,
+                        detail="Gemini is temporarily unavailable."
+                    )
+
+                delay = (2 ** attempt) + random.random()
+
+                logger.warning(
+                    "Gemini unavailable. Retrying in %.2f seconds",
+                    delay
+                )
+
+                time.sleep(delay)
+                continue
+
+            res.raise_for_status()
+            request_with_retry(url, headers, payload)
+
+            return res.json()
+
+        except httpx.TimeoutException as e:
+            raise HTTPException(
+                status_code=504,
+                detail="Gemini request timed out."
+            ) from e
+
+        except httpx.HTTPStatusError as e:
+            logger.error(
+                "Gemini HTTP error: %s",
+                e.response.status_code
+            )
+
+            raise HTTPException(
+                status_code=502,
+                detail="Gemini request failed."
+            ) from e
+
+        except httpx.RequestError as e:
+            raise HTTPException(
+                status_code=502,
+                detail="Unable to connect to Gemini."
+            ) from e
+
+
+
+
+
+
+
+
 
 @router.post('/chat')
 def chat(data: Chat,db: Session=Depends(get_db),user: User=Depends(current_user)):
