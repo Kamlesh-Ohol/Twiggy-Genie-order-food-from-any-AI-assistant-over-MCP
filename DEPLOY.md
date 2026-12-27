@@ -1,0 +1,8 @@
+# Twiggy Genie on Render
+Extract at the repository root alongside frontend/ and backend/. Keep the current backend/app/main.py, backend/app/database.py and backend/requirements.txt. Requires the project's app.agent.local_api, app.seed.seed(), backend/data seed files and frontend. Use local chat mode. No Gemini key is needed for this demo.
+
+Review git status. Commit the app source, frontend, seed data, requirements and files in this bundle. Exclude .env, local database files, .venv, backups and logs. Do not use the sample JWT secret. If a secret was previously committed rotate it before deployment.
+
+In the Render dashboard choose New > Blueprint and connect the project repository. Review free plan availability and costs before applying. If a service name conflicts change the web name in render.yaml. The Blueprint creates a new free PostgreSQL database, injects its connection string and generates the JWT secret. The database expires after 30 days. Use one worker. Chat state is lost on process restart. Accounts and orders use Postgres. Only an empty database is seeded. Existing SQLite accounts do not transfer. No schema migration is performed.
+
+Open /ui/ and register a fresh account with demo data. From your project virtual environment run python check_public.py https://YOUR-HOST using the actual Render base URL. This creates one temporary-purpose test account which remains in the database. No order is placed. For MCP Inspector select Streamable HTTP, supply https://YOUR-HOST/mcp and an Authorization bearer token from /api/login on this deployment. List tools, then test preview and confirmation with simulated orders. Keep tokens out of screenshots.
