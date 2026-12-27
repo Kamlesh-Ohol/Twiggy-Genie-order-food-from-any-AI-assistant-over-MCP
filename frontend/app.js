@@ -1339,7 +1339,7 @@ function cards(list) {
   list.forEach((d,i)=>{
     const card=el('div','','dish');
     const row=el('div','','row split');
-    row.append(el('strong',money(d.price)),button('Add +',()=>send('add the '+(i+1)+' one','Add '+d.name),'pick','Add '+d.name));
+    row.append(el('strong',money(d.total_price ?? d.price)),button(d.quantity>1?'Add × '+d.quantity:'Add +',()=>send('add the '+(i+1)+' one','Add '+d.name),'pick','Add '+d.name));
     card.append(el('small',(i+1)+'  /  '+d.restaurant),el('h3',d.name),
       el('small','★ '+d.rating+'  ·  '+d.eta+' min  ·  Spice '+d.spice+'/5'),row);
     grid.append(card);
@@ -1382,7 +1382,7 @@ function resolve(text) {
   if(!hits.length) return {text};
   if(hits.length>1) return {hint:'Several dishes match. Use the Add button on the one you want.'};
   const dish=hits[0];
-  if(!t.startsWith('add ')) return {hint:dish.name+' · '+dish.restaurant+' · '+money(dish.price)+'. Use Add on card '+(choices.indexOf(dish)+1)+'.'};
+  if(!t.startsWith('add ')) return {hint:dish.name+' · '+dish.restaurant+' · '+money(dish.total_price ?? dish.price)+'. Use Add on card '+(choices.indexOf(dish)+1)+'.'};
   const qty=Number(t.match(/ (\d+)$/)?.[1]||1);
   if(qty<1 || qty>100) return {hint:'Choose a quantity from 1 to 100.'};
   if(qty===1) return {text:'add the '+(choices.indexOf(dish)+1)+' one'};

@@ -3,7 +3,7 @@
 # from fastapi import HTTPException
 # from .order_actions import handle_order
 # from .cart_actions import handle_cart
-# from .recommendation import recommend
+# from .recommendation import search_reply
 # from .constraints import extract_constraints
 # from .checkout import handle_checkout
 
@@ -237,7 +237,7 @@ from .clarification import handle_clarification
 from fastapi import HTTPException
 from .order_actions import handle_order
 from .cart_actions import handle_cart
-from .recommendation import recommend
+from .recommendation import search_reply
 from .constraints import extract_constraints
 from .checkout import handle_checkout
 
@@ -399,33 +399,7 @@ def process_message(db, user, message, memory):
         )
 
         if constraints or food_request:
-
-            dishes = recommend(
-                db,
-                user,
-                text,
-                memory
-            )
-
-            if dishes:
-                count = len(dishes)
-                label = "dish" if count == 1 else "dishes"
-                return {
-                    "type": "recommendations",
-                    "message": f"I found {count} matching {label}.",
-                    "dishes": dishes,
-                    "constraints": memory.constraints.copy()
-                }
-
-            requested = memory.constraints.get("dish")
-            subject = requested.title() if requested else "any dishes"
-            return {
-                "type": "no_results",
-                "message": (
-                    f"I couldn't find {subject} matching your preferences. "
-                    "Would you like to change your budget or delivery time?"
-                )
-            }
+            return search_reply(db, user, text, memory)
 
         return {
             "type": "clarification",

@@ -1,0 +1,211 @@
+{
+  "summary": {
+    "search_outcomes": {
+      "recommendations": 24,
+      "no_results": 16
+    },
+    "high_value": "pass"
+  },
+  "results": [
+    {
+      "prompt": "Spicy vegetarian food under 300 within 30 minutes, no peanuts",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "A vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Get me a light Jain lunch",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Jain food, gluten free",
+      "city": "Delhi",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Chicken biryani for two",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Two plates of chicken biryani",
+      "city": "Delhi",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Order 2 chicken biryanis",
+      "city": "Hyderabad",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Chicken biryani for 2",
+      "city": "Chennai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Pav bhaji for two",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Order 3 chilli paneer",
+      "city": "Mumbai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Two plates of masala dosa",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "A dessert under 150",
+      "city": "Mumbai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Desserts under 300",
+      "city": "Pune",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Something sweet without peanuts",
+      "city": "Delhi",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Dessert without dairy",
+      "city": "Hyderabad",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Sweets under 100",
+      "city": "Chennai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Chocolate brownie",
+      "city": "Bengaluru",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Chinese food under 300",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "South Indian food",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "North Indian food under 400",
+      "city": "Bengaluru",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Street food without peanuts",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Healthy lunch",
+      "city": "Hyderabad",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "I want prawn curry",
+      "city": "Mumbai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Egg fried rice please",
+      "city": "Chennai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Egg biryani without eggs",
+      "city": "Delhi",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Peanut chikki without peanuts",
+      "city": "Mumbai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Food from Chaat Darbar 92",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Order from Spice Point 50",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Food from Chaat Point 23",
+      "city": "Pune",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Food from Dosa Darbar 58",
+      "city": "Hyderabad",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Food from Biryani Corner 118",
+      "city": "Hyderabad",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Mysore masala dosa under 300",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Chilli paneer for one",
+      "city": "Mumbai",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Butter chicken please",
+      "city": "Mumbai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Light food without milk",
+      "city": "Pune",
+      "outcome": "recommendations"
+    },
+    {
+      "prompt": "Idli sambar for three",
+      "city": "Chennai",
+      "outcome": "no_results"
+    },
+    {
+      "prompt": "Veg dum biryani for 2",
+      "city": "Delhi",
+      "outcome": "no_results"
+    }
+  ]
+}

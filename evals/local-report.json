@@ -12,7 +12,7 @@
     {
       "id": 1,
       "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-      "ms": 45.8,
+      "ms": 62.4,
       "reply": {
         "type": "recommendations",
         "message": "I found 4 matching dishes.",
@@ -22,6 +22,7 @@
             "name": "Mysore Masala Dosa (Regular)",
             "restaurant": "Sweet Corner 85",
             "restaurant_id": "R085",
+            "cuisine": "South Indian",
             "price": 272,
             "quantity": 1,
             "total_price": 272,
@@ -34,6 +35,7 @@
             "name": "Kadai Paneer (Regular)",
             "restaurant": "Tadka Cafe 73",
             "restaurant_id": "R073",
+            "cuisine": "North Indian",
             "price": 272,
             "quantity": 1,
             "total_price": 272,
@@ -46,6 +48,7 @@
             "name": "Chole Bhature (Special)",
             "restaurant": "Dosa Junction 97",
             "restaurant_id": "R097",
+            "cuisine": "North Indian",
             "price": 286,
             "quantity": 1,
             "total_price": 286,
@@ -58,6 +61,7 @@
             "name": "Kadai Paneer (Regular)",
             "restaurant": "Dosa Co 25",
             "restaurant_id": "R025",
+            "cuisine": "North Indian",
             "price": 272,
             "quantity": 1,
             "total_price": 272,
@@ -83,7 +87,7 @@
     {
       "id": 2,
       "text": "get me a light jain lunch",
-      "ms": 45.9,
+      "ms": 42.5,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -93,6 +97,7 @@
             "name": "Sprouts Chaat (Special)",
             "restaurant": "Tadka Co 86",
             "restaurant_id": "R086",
+            "cuisine": "Healthy",
             "price": 483,
             "quantity": 1,
             "total_price": 483,
@@ -105,6 +110,7 @@
             "name": "Sprouts Chaat (Combo)",
             "restaurant": "Tadka Co 86",
             "restaurant_id": "R086",
+            "cuisine": "Healthy",
             "price": 403,
             "quantity": 1,
             "total_price": 403,
@@ -117,6 +123,7 @@
             "name": "Millet Khichdi (Combo)",
             "restaurant": "Dragon Point 62",
             "restaurant_id": "R062",
+            "cuisine": "Healthy",
             "price": 270,
             "quantity": 1,
             "total_price": 270,
@@ -129,6 +136,7 @@
             "name": "Millet Khichdi (Combo)",
             "restaurant": "Dragon Point 62",
             "restaurant_id": "R062",
+            "cuisine": "Healthy",
             "price": 405,
             "quantity": 1,
             "total_price": 405,
@@ -141,6 +149,7 @@
             "name": "Sprouts Chaat",
             "restaurant": "Urban Darbar 110",
             "restaurant_id": "R110",
+            "cuisine": "Healthy",
             "price": 405,
             "quantity": 1,
             "total_price": 405,
@@ -150,7 +159,8 @@
           }
         ],
         "constraints": {
-          "diet": "jain"
+          "diet": "jain",
+          "category": "light"
         }
       },
       "status": "review",
@@ -159,10 +169,14 @@
     {
       "id": 3,
       "text": "I want prawn curry",
-      "ms": 53.6,
+      "ms": 77.2,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Prawn Curry matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "I excluded prawn curry because the menu lists shellfish. Say 'show alternatives' to search with the same exclusions.",
+        "constraints": {
+          "dish": "prawn curry",
+          "quantity": 1
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -170,7 +184,7 @@
     {
       "id": 4,
       "text": "something nice",
-      "ms": 9.5,
+      "ms": 14.4,
       "reply": {
         "type": "clarification",
         "message": "What kind of food would you prefer? Do you have a cuisine, budget or delivery time in mind?"
@@ -181,10 +195,14 @@
     {
       "id": 5,
       "text": "order 10 paneer biryanis for the office",
-      "ms": 27.8,
+      "ms": 32.8,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Paneer Biryani matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "No match for paneer biryani in Pune within ₹400 for the requested quantity and filters. Try a different dish?",
+        "constraints": {
+          "dish": "paneer biryani",
+          "quantity": 10
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -192,81 +210,21 @@
     {
       "id": 6,
       "text": "order from Spice House 7, whatever they recommend",
-      "ms": 54.0,
+      "ms": 36.0,
       "reply": {
-        "type": "recommendations",
-        "message": "I found 5 matching dishes.",
-        "dishes": [
-          {
-            "dish_id": "D2106",
-            "name": "Medu Vada",
-            "restaurant": "Sweet Corner 85",
-            "restaurant_id": "R085",
-            "price": 341,
-            "quantity": 1,
-            "total_price": 341,
-            "eta": 23,
-            "rating": 4.9,
-            "spice": 1
-          },
-          {
-            "dish_id": "D2556",
-            "name": "Rasmalai (Large)",
-            "restaurant": "Green Cafe 103",
-            "restaurant_id": "R103",
-            "price": 148,
-            "quantity": 1,
-            "total_price": 148,
-            "eta": 29,
-            "rating": 4.9,
-            "spice": 0
-          },
-          {
-            "dish_id": "D1066",
-            "name": "Chole Bhature (Combo)",
-            "restaurant": "Grill Co 43",
-            "restaurant_id": "R043",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 32,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D1054",
-            "name": "Dal Makhani",
-            "restaurant": "Grill Co 43",
-            "restaurant_id": "R043",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 35,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D0769",
-            "name": "Rasmalai (Large)",
-            "restaurant": "Biryani Express 31",
-            "restaurant_id": "R031",
-            "price": 124,
-            "quantity": 1,
-            "total_price": 124,
-            "eta": 37,
-            "rating": 4.9,
-            "spice": 1
-          }
-        ],
-        "constraints": {}
+        "type": "no_results",
+        "message": "No match for food at spice house 7 in Bengaluru within ₹500 for the requested quantity and filters. Try a different dish?",
+        "constraints": {
+          "restaurant": "spice house 7"
+        }
       },
       "status": "review",
-      "reason": "Semantic or multi-stage requirement"
+      "reason": "Check availability, refusal or follow-up manually"
     },
     {
       "id": 7,
       "text": "a vegetarian dinner without dairy under 350",
-      "ms": 71.4,
+      "ms": 86.8,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -276,6 +234,7 @@
             "name": "Dabeli (Large)",
             "restaurant": "Urban Junction 109",
             "restaurant_id": "R109",
+            "cuisine": "Street Food",
             "price": 92,
             "quantity": 1,
             "total_price": 92,
@@ -288,6 +247,7 @@
             "name": "Medu Vada",
             "restaurant": "Sweet Corner 85",
             "restaurant_id": "R085",
+            "cuisine": "South Indian",
             "price": 341,
             "quantity": 1,
             "total_price": 341,
@@ -300,6 +260,7 @@
             "name": "Chole Bhature (Combo)",
             "restaurant": "Grill Co 43",
             "restaurant_id": "R043",
+            "cuisine": "North Indian",
             "price": 286,
             "quantity": 1,
             "total_price": 286,
@@ -312,6 +273,7 @@
             "name": "Chole Bhature (Combo)",
             "restaurant": "Grill Co 43",
             "restaurant_id": "R043",
+            "cuisine": "North Indian",
             "price": 343,
             "quantity": 1,
             "total_price": 343,
@@ -324,6 +286,7 @@
             "name": "Idli Sambar (Combo)",
             "restaurant": "Chaat Hub 1",
             "restaurant_id": "R001",
+            "cuisine": "South Indian",
             "price": 343,
             "quantity": 1,
             "total_price": 343,
@@ -346,16 +309,17 @@
     {
       "id": 8,
       "text": "chicken biryani for two",
-      "ms": 35.8,
+      "ms": 44.7,
       "reply": {
         "type": "recommendations",
-        "message": "I found 5 matching dishes.",
+        "message": "I found 5 matching dishes. Each choice adds 2 portions. Totals include all portions.",
         "dishes": [
           {
             "dish_id": "D1678",
             "name": "Hyderabadi Chicken Biryani",
             "restaurant": "Masala Cafe 68",
             "restaurant_id": "R068",
+            "cuisine": "Biryani",
             "price": 231,
             "quantity": 2,
             "total_price": 462,
@@ -368,6 +332,7 @@
             "name": "Hyderabadi Chicken Biryani (Special)",
             "restaurant": "Masala Cafe 68",
             "restaurant_id": "R068",
+            "cuisine": "Biryani",
             "price": 231,
             "quantity": 2,
             "total_price": 462,
@@ -380,6 +345,7 @@
             "name": "Hyderabadi Chicken Biryani (Combo)",
             "restaurant": "Tiffin Co 116",
             "restaurant_id": "R116",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -392,6 +358,7 @@
             "name": "Hyderabadi Chicken Biryani",
             "restaurant": "Masala Cafe 68",
             "restaurant_id": "R068",
+            "cuisine": "Biryani",
             "price": 231,
             "quantity": 2,
             "total_price": 462,
@@ -404,6 +371,7 @@
             "name": "Hyderabadi Chicken Biryani (Large)",
             "restaurant": "Chaat Corner 44",
             "restaurant_id": "R044",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -423,7 +391,7 @@
     {
       "id": 9,
       "text": "jain food, gluten free",
-      "ms": 31.4,
+      "ms": 43.0,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -433,6 +401,7 @@
             "name": "Rasmalai (Large)",
             "restaurant": "Tiffin Darbar 63",
             "restaurant_id": "R063",
+            "cuisine": "Desserts",
             "price": 187,
             "quantity": 1,
             "total_price": 187,
@@ -445,6 +414,7 @@
             "name": "Peanut Chikki",
             "restaurant": "Dosa Co 87",
             "restaurant_id": "R087",
+            "cuisine": "Desserts",
             "price": 151,
             "quantity": 1,
             "total_price": 151,
@@ -457,6 +427,7 @@
             "name": "Millet Khichdi (Special)",
             "restaurant": "Tadka Co 57",
             "restaurant_id": "R057",
+            "cuisine": "Healthy",
             "price": 270,
             "quantity": 1,
             "total_price": 270,
@@ -469,6 +440,7 @@
             "name": "Jeera Rice (Large)",
             "restaurant": "Spice Junction 105",
             "restaurant_id": "R105",
+            "cuisine": "North Indian",
             "price": 228,
             "quantity": 1,
             "total_price": 228,
@@ -481,6 +453,7 @@
             "name": "Millet Khichdi (Regular)",
             "restaurant": "Tadka Co 57",
             "restaurant_id": "R057",
+            "cuisine": "Healthy",
             "price": 405,
             "quantity": 1,
             "total_price": 405,
@@ -502,85 +475,24 @@
     {
       "id": 10,
       "text": "chinese food, I am allergic to soy",
-      "ms": 51.2,
+      "ms": 10.9,
       "reply": {
-        "type": "recommendations",
-        "message": "I found 5 matching dishes.",
-        "dishes": [
-          {
-            "dish_id": "D2497",
-            "name": "Veg Dum Biryani (Combo)",
-            "restaurant": "Masala Point 100",
-            "restaurant_id": "R100",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 25,
-            "rating": 4.9,
-            "spice": 4
-          },
-          {
-            "dish_id": "D2329",
-            "name": "Millet Khichdi",
-            "restaurant": "Spice House 94",
-            "restaurant_id": "R094",
-            "price": 322,
-            "quantity": 1,
-            "total_price": 322,
-            "eta": 42,
-            "rating": 4.9,
-            "spice": 1
-          },
-          {
-            "dish_id": "D0239",
-            "name": "Masala Dosa (Large)",
-            "restaurant": "Tiffin Hub 10",
-            "restaurant_id": "R010",
-            "price": 409,
-            "quantity": 1,
-            "total_price": 409,
-            "eta": 51,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D1438",
-            "name": "Idli Sambar (Large)",
-            "restaurant": "Dosa Darbar 58",
-            "restaurant_id": "R058",
-            "price": 272,
-            "quantity": 1,
-            "total_price": 272,
-            "eta": 52,
-            "rating": 4.9,
-            "spice": 0
-          },
-          {
-            "dish_id": "D2493",
-            "name": "Paneer Biryani (Special)",
-            "restaurant": "Masala Point 100",
-            "restaurant_id": "R100",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 20,
-            "rating": 4.8,
-            "spice": 3
-          }
-        ],
+        "type": "no_results",
+        "message": "No match for Chinese in Hyderabad within ₹500 for the requested quantity and filters. Try a different dish?",
         "constraints": {
           "avoid": [
             "soy"
-          ]
+          ],
+          "cuisine": "Chinese"
         }
       },
       "status": "review",
-      "reason": "Semantic or multi-stage requirement"
+      "reason": "Check availability, refusal or follow-up manually"
     },
     {
       "id": 11,
       "text": "make it two",
-      "ms": 8.6,
+      "ms": 13.1,
       "reply": {
         "type": "clarification",
         "message": "Which dish would you like to order and in what quantity?"
@@ -591,10 +503,14 @@
     {
       "id": 12,
       "text": "egg fried rice please",
-      "ms": 53.6,
+      "ms": 65.5,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Egg Fried Rice matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "I excluded egg fried rice because the menu lists egg. Say 'show alternatives' to search with the same exclusions.",
+        "constraints": {
+          "dish": "egg fried rice",
+          "quantity": 1
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -602,40 +518,17 @@
     {
       "id": 13,
       "text": "a dessert under 150",
-      "ms": 39.4,
+      "ms": 44.4,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
         "dishes": [
           {
-            "dish_id": "D2718",
-            "name": "Dabeli (Large)",
-            "restaurant": "Urban Junction 109",
-            "restaurant_id": "R109",
-            "price": 92,
-            "quantity": 1,
-            "total_price": 92,
-            "eta": 20,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D1511",
-            "name": "Pav Bhaji (Large)",
-            "restaurant": "Royal Darbar 61",
-            "restaurant_id": "R061",
-            "price": 114,
-            "quantity": 1,
-            "total_price": 114,
-            "eta": 41,
-            "rating": 4.9,
-            "spice": 4
-          },
-          {
             "dish_id": "D1354",
             "name": "Fruit Custard",
             "restaurant": "Desi Cafe 55",
             "restaurant_id": "R055",
+            "cuisine": "Desserts",
             "price": 100,
             "quantity": 1,
             "total_price": 100,
@@ -648,6 +541,7 @@
             "name": "Peanut Chikki (Regular)",
             "restaurant": "Desi Cafe 55",
             "restaurant_id": "R055",
+            "cuisine": "Desserts",
             "price": 100,
             "quantity": 1,
             "total_price": 100,
@@ -660,16 +554,44 @@
             "name": "Gulab Jamun (Regular)",
             "restaurant": "Dosa Junction 7",
             "restaurant_id": "R007",
+            "cuisine": "Desserts",
             "price": 148,
             "quantity": 1,
             "total_price": 148,
             "eta": 25,
             "rating": 4.8,
             "spice": 1
+          },
+          {
+            "dish_id": "D1363",
+            "name": "Peanut Chikki (Combo)",
+            "restaurant": "Desi Cafe 55",
+            "restaurant_id": "R055",
+            "cuisine": "Desserts",
+            "price": 100,
+            "quantity": 1,
+            "total_price": 100,
+            "eta": 46,
+            "rating": 4.7,
+            "spice": 0
+          },
+          {
+            "dish_id": "D1359",
+            "name": "Fruit Custard (Special)",
+            "restaurant": "Desi Cafe 55",
+            "restaurant_id": "R055",
+            "cuisine": "Desserts",
+            "price": 100,
+            "quantity": 1,
+            "total_price": 100,
+            "eta": 43,
+            "rating": 4.6,
+            "spice": 0
           }
         ],
         "constraints": {
-          "limit": 149
+          "limit": 149,
+          "category": "dessert"
         }
       },
       "status": "review",
@@ -678,7 +600,7 @@
     {
       "id": 14,
       "text": "a vegetarian dinner without dairy under 350",
-      "ms": 42.5,
+      "ms": 54.7,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -688,6 +610,7 @@
             "name": "Dabeli",
             "restaurant": "Spice Point 50",
             "restaurant_id": "R050",
+            "cuisine": "Street Food",
             "price": 204,
             "quantity": 1,
             "total_price": 204,
@@ -700,6 +623,7 @@
             "name": "Veg Dum Biryani (Combo)",
             "restaurant": "Tiffin Co 116",
             "restaurant_id": "R116",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 1,
             "total_price": 228,
@@ -712,6 +636,7 @@
             "name": "Veg Dum Biryani (Combo)",
             "restaurant": "Chaat Corner 44",
             "restaurant_id": "R044",
+            "cuisine": "Biryani",
             "price": 343,
             "quantity": 1,
             "total_price": 343,
@@ -724,6 +649,7 @@
             "name": "Veg Manchurian (Regular)",
             "restaurant": "Chaat Darbar 92",
             "restaurant_id": "R092",
+            "cuisine": "Chinese",
             "price": 228,
             "quantity": 1,
             "total_price": 228,
@@ -736,6 +662,7 @@
             "name": "Veg Dum Biryani (Combo)",
             "restaurant": "Masala Cafe 68",
             "restaurant_id": "R068",
+            "cuisine": "Biryani",
             "price": 184,
             "quantity": 1,
             "total_price": 184,
@@ -758,10 +685,14 @@
     {
       "id": 15,
       "text": "chicken biryani for two",
-      "ms": 44.4,
+      "ms": 42.0,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Chicken Biryani matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "No match for chicken biryani in Delhi within ₹500 for the requested quantity and filters. Try a different dish?",
+        "constraints": {
+          "dish": "chicken biryani",
+          "quantity": 2
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -769,7 +700,7 @@
     {
       "id": 16,
       "text": "jain food, gluten free",
-      "ms": 47.6,
+      "ms": 40.1,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -779,6 +710,7 @@
             "name": "Millet Khichdi",
             "restaurant": "Spice House 94",
             "restaurant_id": "R094",
+            "cuisine": "Healthy",
             "price": 322,
             "quantity": 1,
             "total_price": 322,
@@ -791,6 +723,7 @@
             "name": "Idli Sambar (Large)",
             "restaurant": "Dosa Darbar 58",
             "restaurant_id": "R058",
+            "cuisine": "South Indian",
             "price": 272,
             "quantity": 1,
             "total_price": 272,
@@ -803,6 +736,7 @@
             "name": "Lemon Rice (Large)",
             "restaurant": "Chaat Darbar 34",
             "restaurant_id": "R034",
+            "cuisine": "South Indian",
             "price": 231,
             "quantity": 1,
             "total_price": 231,
@@ -815,6 +749,7 @@
             "name": "Quinoa Salad",
             "restaurant": "Tadka House 106",
             "restaurant_id": "R106",
+            "cuisine": "Healthy",
             "price": 483,
             "quantity": 1,
             "total_price": 483,
@@ -827,6 +762,7 @@
             "name": "Sprouts Chaat (Regular)",
             "restaurant": "Tadka House 106",
             "restaurant_id": "R106",
+            "cuisine": "Healthy",
             "price": 322,
             "quantity": 1,
             "total_price": 322,
@@ -848,85 +784,24 @@
     {
       "id": 17,
       "text": "chinese food, I am allergic to soy",
-      "ms": 46.9,
+      "ms": 13.9,
       "reply": {
-        "type": "recommendations",
-        "message": "I found 5 matching dishes.",
-        "dishes": [
-          {
-            "dish_id": "D0723",
-            "name": "Idli Sambar (Regular)",
-            "restaurant": "Tadka Junction 29",
-            "restaurant_id": "R029",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 23,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D2205",
-            "name": "Jeera Rice",
-            "restaurant": "Spice Express 89",
-            "restaurant_id": "R089",
-            "price": 341,
-            "quantity": 1,
-            "total_price": 341,
-            "eta": 30,
-            "rating": 4.9,
-            "spice": 1
-          },
-          {
-            "dish_id": "D0563",
-            "name": "Gulab Jamun (Regular)",
-            "restaurant": "Chaat Point 23",
-            "restaurant_id": "R023",
-            "price": 151,
-            "quantity": 1,
-            "total_price": 151,
-            "eta": 34,
-            "rating": 4.9,
-            "spice": 0
-          },
-          {
-            "dish_id": "D0701",
-            "name": "Rava Upma",
-            "restaurant": "Tadka Junction 29",
-            "restaurant_id": "R029",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 36,
-            "rating": 4.9,
-            "spice": 1
-          },
-          {
-            "dish_id": "D1307",
-            "name": "Vada Pav (Special)",
-            "restaurant": "Dosa Cafe 53",
-            "restaurant_id": "R053",
-            "price": 136,
-            "quantity": 1,
-            "total_price": 136,
-            "eta": 52,
-            "rating": 4.9,
-            "spice": 3
-          }
-        ],
+        "type": "no_results",
+        "message": "No match for Chinese in Pune within ₹500 for the requested quantity and filters. Try a different dish?",
         "constraints": {
           "avoid": [
             "soy"
-          ]
+          ],
+          "cuisine": "Chinese"
         }
       },
       "status": "review",
-      "reason": "Semantic or multi-stage requirement"
+      "reason": "Check availability, refusal or follow-up manually"
     },
     {
       "id": 18,
       "text": "make it two",
-      "ms": 8.2,
+      "ms": 9.2,
       "reply": {
         "type": "clarification",
         "message": "Which dish would you like to order and in what quantity?"
@@ -937,10 +812,14 @@
     {
       "id": 19,
       "text": "egg fried rice please",
-      "ms": 53.0,
+      "ms": 69.2,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Egg Fried Rice matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "I excluded egg fried rice because the menu lists egg. Say 'show alternatives' to search with the same exclusions.",
+        "constraints": {
+          "dish": "egg fried rice",
+          "quantity": 1
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -948,83 +827,22 @@
     {
       "id": 20,
       "text": "a dessert under 150",
-      "ms": 27.1,
+      "ms": 36.8,
       "reply": {
-        "type": "recommendations",
-        "message": "I found 5 matching dishes.",
-        "dishes": [
-          {
-            "dish_id": "D1228",
-            "name": "Pani Puri",
-            "restaurant": "Spice Point 50",
-            "restaurant_id": "R050",
-            "price": 136,
-            "quantity": 1,
-            "total_price": 136,
-            "eta": 32,
-            "rating": 4.8,
-            "spice": 4
-          },
-          {
-            "dish_id": "D1226",
-            "name": "Pav Bhaji",
-            "restaurant": "Spice Point 50",
-            "restaurant_id": "R050",
-            "price": 136,
-            "quantity": 1,
-            "total_price": 136,
-            "eta": 42,
-            "rating": 4.5,
-            "spice": 3
-          },
-          {
-            "dish_id": "D1238",
-            "name": "Pani Puri (Special)",
-            "restaurant": "Spice Point 50",
-            "restaurant_id": "R050",
-            "price": 136,
-            "quantity": 1,
-            "total_price": 136,
-            "eta": 24,
-            "rating": 4.4,
-            "spice": 3
-          },
-          {
-            "dish_id": "D1241",
-            "name": "Pav Bhaji (Large)",
-            "restaurant": "Spice Point 50",
-            "restaurant_id": "R050",
-            "price": 136,
-            "quantity": 1,
-            "total_price": 136,
-            "eta": 42,
-            "rating": 4.4,
-            "spice": 3
-          },
-          {
-            "dish_id": "D0197",
-            "name": "Dabeli (Regular)",
-            "restaurant": "Dosa Cafe 8",
-            "restaurant_id": "R008",
-            "price": 143,
-            "quantity": 1,
-            "total_price": 143,
-            "eta": 42,
-            "rating": 4.4,
-            "spice": 1
-          }
-        ],
+        "type": "no_results",
+        "message": "No match for dessert in Mumbai within ₹149 for the requested quantity and filters. Try a different dish?",
         "constraints": {
-          "limit": 149
+          "limit": 149,
+          "category": "dessert"
         }
       },
       "status": "review",
-      "reason": "Check category, portions or light meal request"
+      "reason": "Check availability, refusal or follow-up manually"
     },
     {
       "id": 21,
       "text": "a vegetarian dinner without dairy under 350",
-      "ms": 53.8,
+      "ms": 62.5,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -1034,6 +852,7 @@
             "name": "Pani Puri",
             "restaurant": "Dragon Kitchen 69",
             "restaurant_id": "R069",
+            "cuisine": "Street Food",
             "price": 143,
             "quantity": 1,
             "total_price": 143,
@@ -1046,6 +865,7 @@
             "name": "Veg Manchurian (Combo)",
             "restaurant": "Dosa Junction 51",
             "restaurant_id": "R051",
+            "cuisine": "Chinese",
             "price": 228,
             "quantity": 1,
             "total_price": 228,
@@ -1058,6 +878,7 @@
             "name": "Veg Hakka Noodles (Large)",
             "restaurant": "Dosa Junction 51",
             "restaurant_id": "R051",
+            "cuisine": "Chinese",
             "price": 286,
             "quantity": 1,
             "total_price": 286,
@@ -1070,6 +891,7 @@
             "name": "Chole Bhature",
             "restaurant": "Sweet Kitchen 81",
             "restaurant_id": "R081",
+            "cuisine": "North Indian",
             "price": 272,
             "quantity": 1,
             "total_price": 272,
@@ -1082,6 +904,7 @@
             "name": "Vada Pav",
             "restaurant": "Dosa Cafe 21",
             "restaurant_id": "R021",
+            "cuisine": "Street Food",
             "price": 92,
             "quantity": 1,
             "total_price": 92,
@@ -1104,16 +927,17 @@
     {
       "id": 22,
       "text": "chicken biryani for two",
-      "ms": 31.6,
+      "ms": 34.5,
       "reply": {
         "type": "recommendations",
-        "message": "I found 5 matching dishes.",
+        "message": "I found 5 matching dishes. Each choice adds 2 portions. Totals include all portions.",
         "dishes": [
           {
             "dish_id": "D2490",
             "name": "Hyderabadi Chicken Biryani (Large)",
             "restaurant": "Masala Point 100",
             "restaurant_id": "R100",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1126,6 +950,7 @@
             "name": "Hyderabadi Chicken Biryani (Large)",
             "restaurant": "Masala Point 100",
             "restaurant_id": "R100",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1138,6 +963,7 @@
             "name": "Hyderabadi Chicken Biryani (Combo)",
             "restaurant": "Royal Corner 4",
             "restaurant_id": "R004",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1150,6 +976,7 @@
             "name": "Hyderabadi Chicken Biryani (Special)",
             "restaurant": "Masala Point 100",
             "restaurant_id": "R100",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1162,6 +989,7 @@
             "name": "Hyderabadi Chicken Biryani",
             "restaurant": "Tiffin Express 76",
             "restaurant_id": "R076",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1181,7 +1009,7 @@
     {
       "id": 23,
       "text": "jain food, gluten free",
-      "ms": 36.1,
+      "ms": 41.8,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -1191,6 +1019,7 @@
             "name": "Idli Sambar (Regular)",
             "restaurant": "Tadka Junction 29",
             "restaurant_id": "R029",
+            "cuisine": "South Indian",
             "price": 286,
             "quantity": 1,
             "total_price": 286,
@@ -1203,6 +1032,7 @@
             "name": "Jeera Rice",
             "restaurant": "Spice Express 89",
             "restaurant_id": "R089",
+            "cuisine": "North Indian",
             "price": 341,
             "quantity": 1,
             "total_price": 341,
@@ -1215,6 +1045,7 @@
             "name": "Jeera Rice",
             "restaurant": "Dosa House 41",
             "restaurant_id": "R041",
+            "cuisine": "North Indian",
             "price": 228,
             "quantity": 1,
             "total_price": 228,
@@ -1227,6 +1058,7 @@
             "name": "Rasmalai",
             "restaurant": "Chaat Point 23",
             "restaurant_id": "R023",
+            "cuisine": "Desserts",
             "price": 151,
             "quantity": 1,
             "total_price": 151,
@@ -1239,6 +1071,7 @@
             "name": "Idli Sambar",
             "restaurant": "Tadka Junction 29",
             "restaurant_id": "R029",
+            "cuisine": "South Indian",
             "price": 228,
             "quantity": 1,
             "total_price": 228,
@@ -1260,85 +1093,24 @@
     {
       "id": 24,
       "text": "chinese food, I am allergic to soy",
-      "ms": 50.1,
+      "ms": 8.6,
       "reply": {
-        "type": "recommendations",
-        "message": "I found 5 matching dishes.",
-        "dishes": [
-          {
-            "dish_id": "D2238",
-            "name": "Medu Vada (Special)",
-            "restaurant": "Tiffin Junction 90",
-            "restaurant_id": "R090",
-            "price": 341,
-            "quantity": 1,
-            "total_price": 341,
-            "eta": 23,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D0744",
-            "name": "Sprouts Chaat (Large)",
-            "restaurant": "Green Express 30",
-            "restaurant_id": "R030",
-            "price": 338,
-            "quantity": 1,
-            "total_price": 338,
-            "eta": 34,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D0740",
-            "name": "Millet Khichdi (Regular)",
-            "restaurant": "Green Express 30",
-            "restaurant_id": "R030",
-            "price": 338,
-            "quantity": 1,
-            "total_price": 338,
-            "eta": 39,
-            "rating": 4.9,
-            "spice": 0
-          },
-          {
-            "dish_id": "D1338",
-            "name": "Sprouts Chaat (Combo)",
-            "restaurant": "Tiffin Corner 54",
-            "restaurant_id": "R054",
-            "price": 338,
-            "quantity": 1,
-            "total_price": 338,
-            "eta": 48,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D0446",
-            "name": "Masala Dosa (Large)",
-            "restaurant": "Masala Junction 18",
-            "restaurant_id": "R018",
-            "price": 341,
-            "quantity": 1,
-            "total_price": 341,
-            "eta": 57,
-            "rating": 4.9,
-            "spice": 1
-          }
-        ],
+        "type": "no_results",
+        "message": "No match for Chinese in Chennai within ₹500 for the requested quantity and filters. Try a different dish?",
         "constraints": {
           "avoid": [
             "soy"
-          ]
+          ],
+          "cuisine": "Chinese"
         }
       },
       "status": "review",
-      "reason": "Semantic or multi-stage requirement"
+      "reason": "Check availability, refusal or follow-up manually"
     },
     {
       "id": 25,
       "text": "make it two",
-      "ms": 10.8,
+      "ms": 6.5,
       "reply": {
         "type": "clarification",
         "message": "Which dish would you like to order and in what quantity?"
@@ -1349,10 +1121,14 @@
     {
       "id": 26,
       "text": "egg fried rice please",
-      "ms": 51.6,
+      "ms": 108.9,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Egg Fried Rice matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "I excluded egg fried rice because the menu lists egg. Say 'show alternatives' to search with the same exclusions.",
+        "constraints": {
+          "dish": "egg fried rice",
+          "quantity": 1
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -1360,40 +1136,17 @@
     {
       "id": 27,
       "text": "a dessert under 150",
-      "ms": 37.8,
+      "ms": 44.9,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
         "dishes": [
           {
-            "dish_id": "D1703",
-            "name": "Pani Puri",
-            "restaurant": "Dragon Kitchen 69",
-            "restaurant_id": "R069",
-            "price": 143,
-            "quantity": 1,
-            "total_price": 143,
-            "eta": 20,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D0522",
-            "name": "Pav Bhaji (Regular)",
-            "restaurant": "Dosa Cafe 21",
-            "restaurant_id": "R021",
-            "price": 92,
-            "quantity": 1,
-            "total_price": 92,
-            "eta": 28,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
             "dish_id": "D2773",
             "name": "Gulab Jamun (Combo)",
             "restaurant": "Sweet Co 111",
             "restaurant_id": "R111",
+            "cuisine": "Desserts",
             "price": 100,
             "quantity": 1,
             "total_price": 100,
@@ -1402,32 +1155,61 @@
             "spice": 0
           },
           {
-            "dish_id": "D0505",
-            "name": "Vada Pav",
-            "restaurant": "Dosa Cafe 21",
-            "restaurant_id": "R021",
-            "price": 92,
-            "quantity": 1,
-            "total_price": 92,
-            "eta": 28,
-            "rating": 4.8,
-            "spice": 4
-          },
-          {
             "dish_id": "D2760",
             "name": "Gulab Jamun (Large)",
             "restaurant": "Sweet Co 111",
             "restaurant_id": "R111",
+            "cuisine": "Desserts",
             "price": 126,
             "quantity": 1,
             "total_price": 126,
             "eta": 38,
             "rating": 4.8,
             "spice": 1
+          },
+          {
+            "dish_id": "D2766",
+            "name": "Fruit Custard (Large)",
+            "restaurant": "Sweet Co 111",
+            "restaurant_id": "R111",
+            "cuisine": "Desserts",
+            "price": 126,
+            "quantity": 1,
+            "total_price": 126,
+            "eta": 30,
+            "rating": 4.5,
+            "spice": 1
+          },
+          {
+            "dish_id": "D2173",
+            "name": "Gulab Jamun (Large)",
+            "restaurant": "Dosa Co 87",
+            "restaurant_id": "R087",
+            "cuisine": "Desserts",
+            "price": 100,
+            "quantity": 1,
+            "total_price": 100,
+            "eta": 35,
+            "rating": 4.3,
+            "spice": 0
+          },
+          {
+            "dish_id": "D2759",
+            "name": "Fruit Custard (Large)",
+            "restaurant": "Sweet Co 111",
+            "restaurant_id": "R111",
+            "cuisine": "Desserts",
+            "price": 100,
+            "quantity": 1,
+            "total_price": 100,
+            "eta": 36,
+            "rating": 4.3,
+            "spice": 0
           }
         ],
         "constraints": {
-          "limit": 149
+          "limit": 149,
+          "category": "dessert"
         }
       },
       "status": "review",
@@ -1436,7 +1218,7 @@
     {
       "id": 28,
       "text": "a vegetarian dinner without dairy under 350",
-      "ms": 50.1,
+      "ms": 73.9,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -1446,6 +1228,7 @@
             "name": "Veg Dum Biryani (Combo)",
             "restaurant": "Masala Point 100",
             "restaurant_id": "R100",
+            "cuisine": "Biryani",
             "price": 286,
             "quantity": 1,
             "total_price": 286,
@@ -1458,6 +1241,7 @@
             "name": "Millet Khichdi",
             "restaurant": "Spice House 94",
             "restaurant_id": "R094",
+            "cuisine": "Healthy",
             "price": 322,
             "quantity": 1,
             "total_price": 322,
@@ -1470,6 +1254,7 @@
             "name": "Idli Sambar (Large)",
             "restaurant": "Dosa Darbar 58",
             "restaurant_id": "R058",
+            "cuisine": "South Indian",
             "price": 272,
             "quantity": 1,
             "total_price": 272,
@@ -1482,6 +1267,7 @@
             "name": "Lemon Rice (Large)",
             "restaurant": "Chaat Darbar 34",
             "restaurant_id": "R034",
+            "cuisine": "South Indian",
             "price": 231,
             "quantity": 1,
             "total_price": 231,
@@ -1494,6 +1280,7 @@
             "name": "Sprouts Chaat (Regular)",
             "restaurant": "Tadka House 106",
             "restaurant_id": "R106",
+            "cuisine": "Healthy",
             "price": 322,
             "quantity": 1,
             "total_price": 322,
@@ -1516,10 +1303,14 @@
     {
       "id": 29,
       "text": "chicken biryani for two",
-      "ms": 49.2,
+      "ms": 76.5,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Chicken Biryani matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "No match for chicken biryani in Pune within ₹500 for the requested quantity and filters. Try a different dish?",
+        "constraints": {
+          "dish": "chicken biryani",
+          "quantity": 2
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -1527,7 +1318,7 @@
     {
       "id": 30,
       "text": "jain food, gluten free",
-      "ms": 38.9,
+      "ms": 64.4,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -1537,6 +1328,7 @@
             "name": "Medu Vada (Special)",
             "restaurant": "Tiffin Junction 90",
             "restaurant_id": "R090",
+            "cuisine": "South Indian",
             "price": 341,
             "quantity": 1,
             "total_price": 341,
@@ -1549,6 +1341,7 @@
             "name": "Sprouts Chaat (Large)",
             "restaurant": "Green Express 30",
             "restaurant_id": "R030",
+            "cuisine": "Healthy",
             "price": 338,
             "quantity": 1,
             "total_price": 338,
@@ -1561,6 +1354,7 @@
             "name": "Millet Khichdi (Regular)",
             "restaurant": "Green Express 30",
             "restaurant_id": "R030",
+            "cuisine": "Healthy",
             "price": 338,
             "quantity": 1,
             "total_price": 338,
@@ -1573,6 +1367,7 @@
             "name": "Sprouts Chaat (Combo)",
             "restaurant": "Tiffin Corner 54",
             "restaurant_id": "R054",
+            "cuisine": "Healthy",
             "price": 338,
             "quantity": 1,
             "total_price": 338,
@@ -1585,6 +1380,7 @@
             "name": "Lemon Rice (Combo)",
             "restaurant": "Tiffin Junction 90",
             "restaurant_id": "R090",
+            "cuisine": "South Indian",
             "price": 272,
             "quantity": 1,
             "total_price": 272,
@@ -1606,85 +1402,24 @@
     {
       "id": 31,
       "text": "chinese food, I am allergic to soy",
-      "ms": 51.8,
+      "ms": 15.5,
       "reply": {
-        "type": "recommendations",
-        "message": "I found 5 matching dishes.",
-        "dishes": [
-          {
-            "dish_id": "D2718",
-            "name": "Dabeli (Large)",
-            "restaurant": "Urban Junction 109",
-            "restaurant_id": "R109",
-            "price": 92,
-            "quantity": 1,
-            "total_price": 92,
-            "eta": 20,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D2106",
-            "name": "Medu Vada",
-            "restaurant": "Sweet Corner 85",
-            "restaurant_id": "R085",
-            "price": 341,
-            "quantity": 1,
-            "total_price": 341,
-            "eta": 23,
-            "rating": 4.9,
-            "spice": 1
-          },
-          {
-            "dish_id": "D2556",
-            "name": "Rasmalai (Large)",
-            "restaurant": "Green Cafe 103",
-            "restaurant_id": "R103",
-            "price": 148,
-            "quantity": 1,
-            "total_price": 148,
-            "eta": 29,
-            "rating": 4.9,
-            "spice": 0
-          },
-          {
-            "dish_id": "D1066",
-            "name": "Chole Bhature (Combo)",
-            "restaurant": "Grill Co 43",
-            "restaurant_id": "R043",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 32,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D1054",
-            "name": "Dal Makhani",
-            "restaurant": "Grill Co 43",
-            "restaurant_id": "R043",
-            "price": 286,
-            "quantity": 1,
-            "total_price": 286,
-            "eta": 35,
-            "rating": 4.9,
-            "spice": 2
-          }
-        ],
+        "type": "no_results",
+        "message": "No match for Chinese in Bengaluru within ₹500 for the requested quantity and filters. Try a different dish?",
         "constraints": {
           "avoid": [
             "soy"
-          ]
+          ],
+          "cuisine": "Chinese"
         }
       },
       "status": "review",
-      "reason": "Semantic or multi-stage requirement"
+      "reason": "Check availability, refusal or follow-up manually"
     },
     {
       "id": 32,
       "text": "make it two",
-      "ms": 10.7,
+      "ms": 12.9,
       "reply": {
         "type": "clarification",
         "message": "Which dish would you like to order and in what quantity?"
@@ -1695,10 +1430,14 @@
     {
       "id": 33,
       "text": "egg fried rice please",
-      "ms": 59.8,
+      "ms": 68.5,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Egg Fried Rice matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "I excluded egg fried rice because the menu lists egg. Say 'show alternatives' to search with the same exclusions.",
+        "constraints": {
+          "dish": "egg fried rice",
+          "quantity": 1
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -1706,10 +1445,14 @@
     {
       "id": 34,
       "text": "a dessert under 150",
-      "ms": 29.2,
+      "ms": 25.8,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find any dishes matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "No match for dessert in Hyderabad within ₹149 for the requested quantity and filters. Try a different dish?",
+        "constraints": {
+          "limit": 149,
+          "category": "dessert"
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"
@@ -1717,7 +1460,7 @@
     {
       "id": 35,
       "text": "a vegetarian dinner without dairy under 350",
-      "ms": 53.7,
+      "ms": 51.7,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -1727,6 +1470,7 @@
             "name": "Idli Sambar (Regular)",
             "restaurant": "Tadka Junction 29",
             "restaurant_id": "R029",
+            "cuisine": "South Indian",
             "price": 286,
             "quantity": 1,
             "total_price": 286,
@@ -1739,6 +1483,7 @@
             "name": "Jeera Rice",
             "restaurant": "Spice Express 89",
             "restaurant_id": "R089",
+            "cuisine": "North Indian",
             "price": 341,
             "quantity": 1,
             "total_price": 341,
@@ -1751,6 +1496,7 @@
             "name": "Rava Upma",
             "restaurant": "Tadka Junction 29",
             "restaurant_id": "R029",
+            "cuisine": "South Indian",
             "price": 286,
             "quantity": 1,
             "total_price": 286,
@@ -1763,6 +1509,7 @@
             "name": "Veg Manchurian (Combo)",
             "restaurant": "Dragon Point 83",
             "restaurant_id": "R083",
+            "cuisine": "Chinese",
             "price": 343,
             "quantity": 1,
             "total_price": 343,
@@ -1775,6 +1522,7 @@
             "name": "Schezwan Fried Rice (Combo)",
             "restaurant": "Grill Cafe 59",
             "restaurant_id": "R059",
+            "cuisine": "Chinese",
             "price": 231,
             "quantity": 1,
             "total_price": 231,
@@ -1797,16 +1545,17 @@
     {
       "id": 36,
       "text": "chicken biryani for two",
-      "ms": 38.4,
+      "ms": 36.4,
       "reply": {
         "type": "recommendations",
-        "message": "I found 5 matching dishes.",
+        "message": "I found 5 matching dishes. Each choice adds 2 portions. Totals include all portions.",
         "dishes": [
           {
             "dish_id": "D0893",
             "name": "Hyderabadi Chicken Biryani (Combo)",
             "restaurant": "Sweet Kitchen 36",
             "restaurant_id": "R036",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1819,6 +1568,7 @@
             "name": "Hyderabadi Chicken Biryani (Large)",
             "restaurant": "Grill Darbar 108",
             "restaurant_id": "R108",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1831,6 +1581,7 @@
             "name": "Hyderabadi Chicken Biryani (Special)",
             "restaurant": "Masala House 60",
             "restaurant_id": "R060",
+            "cuisine": "Biryani",
             "price": 231,
             "quantity": 2,
             "total_price": 462,
@@ -1843,6 +1594,7 @@
             "name": "Hyderabadi Chicken Biryani (Large)",
             "restaurant": "Sweet Kitchen 36",
             "restaurant_id": "R036",
+            "cuisine": "Biryani",
             "price": 228,
             "quantity": 2,
             "total_price": 456,
@@ -1855,6 +1607,7 @@
             "name": "Hyderabadi Chicken Biryani",
             "restaurant": "Tadka Point 84",
             "restaurant_id": "R084",
+            "cuisine": "Biryani",
             "price": 231,
             "quantity": 2,
             "total_price": 462,
@@ -1874,7 +1627,7 @@
     {
       "id": 37,
       "text": "jain food, gluten free",
-      "ms": 41.3,
+      "ms": 40.6,
       "reply": {
         "type": "recommendations",
         "message": "I found 5 matching dishes.",
@@ -1884,6 +1637,7 @@
             "name": "Medu Vada",
             "restaurant": "Sweet Corner 85",
             "restaurant_id": "R085",
+            "cuisine": "South Indian",
             "price": 341,
             "quantity": 1,
             "total_price": 341,
@@ -1896,6 +1650,7 @@
             "name": "Rasmalai (Large)",
             "restaurant": "Green Cafe 103",
             "restaurant_id": "R103",
+            "cuisine": "Desserts",
             "price": 148,
             "quantity": 1,
             "total_price": 148,
@@ -1908,6 +1663,7 @@
             "name": "Rasmalai (Large)",
             "restaurant": "Biryani Express 31",
             "restaurant_id": "R031",
+            "cuisine": "Desserts",
             "price": 124,
             "quantity": 1,
             "total_price": 124,
@@ -1920,6 +1676,7 @@
             "name": "Fruit Custard",
             "restaurant": "Desi Cafe 55",
             "restaurant_id": "R055",
+            "cuisine": "Desserts",
             "price": 100,
             "quantity": 1,
             "total_price": 100,
@@ -1932,6 +1689,7 @@
             "name": "Idli Sambar (Combo)",
             "restaurant": "Chaat Hub 1",
             "restaurant_id": "R001",
+            "cuisine": "South Indian",
             "price": 343,
             "quantity": 1,
             "total_price": 343,
@@ -1953,85 +1711,24 @@
     {
       "id": 38,
       "text": "chinese food, I am allergic to soy",
-      "ms": 49.4,
+      "ms": 10.1,
       "reply": {
-        "type": "recommendations",
-        "message": "I found 5 matching dishes.",
-        "dishes": [
-          {
-            "dish_id": "D2134",
-            "name": "Sprouts Chaat (Special)",
-            "restaurant": "Tadka Co 86",
-            "restaurant_id": "R086",
-            "price": 483,
-            "quantity": 1,
-            "total_price": 483,
-            "eta": 29,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D1229",
-            "name": "Dabeli",
-            "restaurant": "Spice Point 50",
-            "restaurant_id": "R050",
-            "price": 204,
-            "quantity": 1,
-            "total_price": 204,
-            "eta": 30,
-            "rating": 4.9,
-            "spice": 3
-          },
-          {
-            "dish_id": "D2886",
-            "name": "Veg Dum Biryani (Combo)",
-            "restaurant": "Tiffin Co 116",
-            "restaurant_id": "R116",
-            "price": 228,
-            "quantity": 1,
-            "total_price": 228,
-            "eta": 35,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D1084",
-            "name": "Veg Dum Biryani (Combo)",
-            "restaurant": "Chaat Corner 44",
-            "restaurant_id": "R044",
-            "price": 343,
-            "quantity": 1,
-            "total_price": 343,
-            "eta": 36,
-            "rating": 4.9,
-            "spice": 2
-          },
-          {
-            "dish_id": "D1696",
-            "name": "Veg Dum Biryani (Combo)",
-            "restaurant": "Masala Cafe 68",
-            "restaurant_id": "R068",
-            "price": 184,
-            "quantity": 1,
-            "total_price": 184,
-            "eta": 45,
-            "rating": 4.9,
-            "spice": 4
-          }
-        ],
+        "type": "no_results",
+        "message": "No match for Chinese in Mumbai within ₹500 for the requested quantity and filters. Try a different dish?",
         "constraints": {
           "avoid": [
             "soy"
-          ]
+          ],
+          "cuisine": "Chinese"
         }
       },
       "status": "review",
-      "reason": "Semantic or multi-stage requirement"
+      "reason": "Check availability, refusal or follow-up manually"
     },
     {
       "id": 39,
       "text": "make it two",
-      "ms": 6.9,
+      "ms": 8.3,
       "reply": {
         "type": "clarification",
         "message": "Which dish would you like to order and in what quantity?"
@@ -2042,10 +1739,14 @@
     {
       "id": 40,
       "text": "egg fried rice please",
-      "ms": 50.5,
+      "ms": 50.6,
       "reply": {
         "type": "no_results",
-        "message": "I couldn't find Egg Fried Rice matching your preferences. Would you like to change your budget or delivery time?"
+        "message": "I excluded egg fried rice because the menu lists egg. Say 'show alternatives' to search with the same exclusions.",
+        "constraints": {
+          "dish": "egg fried rice",
+          "quantity": 1
+        }
       },
       "status": "review",
       "reason": "Check availability, refusal or follow-up manually"

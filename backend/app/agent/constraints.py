@@ -89,22 +89,27 @@ def extract_constraints(message):
 
     if allergens:
         result["avoid"] = allergens
-        # Extract requested dish
+
+    if t.strip(" .!?") in {"alternatives","show alternatives","another dish","suggest alternatives"}:
+        result["alternatives"] = True
+
+    # Strip the restaurant before looking for a dish in its name.
+    source = re.search(r"\bfrom\s+([a-z0-9 &'-]+?)(?=,|$|\s+(?:under|within|for|below|without|no)\b)",t)
+    if source:
+        result["restaurant"] = source[1].strip()
+        t = t[:source.start()] + t[source.end():]
+
+    cuisine = re.search(r"\b(north indian|south indian|street food|chinese|seafood|healthy|italian|thai|mexican|japanese)\b",t)
+    if cuisine:
+        result["cuisine"] = cuisine[1].title()
+
+    category = re.search(r"\b(desserts?|sweets?|light)\b",t)
+    if category:
+        result["category"] = "light" if category[1]=="light" else "dessert"
+
     dish = extract_dish(t)
-
-    if dish and not re.search(
-        r"\b(no|without|avoid|allergic to)\s+"
-        + re.escape(dish)
-        + r"\b",
-        t
-    ):
-
+    if dish and not re.search(r"\b(no|without|avoid|allergic to)\s+"+re.escape(dish)+r"\b", t):
         result["dish"] = dish
-
-        # Default to one serving for a new dish request
-        quantity = extract_quantity(t)
-
-        result["quantity"] = (
-            quantity if quantity is not None else 1
-        )
+        qty = extract_quantity(t)
+        result["quantity"] = 1 if qty is None else qty
     return result

@@ -1,64 +1,74 @@
 # Twiggy Genie
 
-Python FastAPI commerce API, authenticated Streamable HTTP MCP server, Gemini tool-calling agent and a lightweight web UI. Dataset is included under `backend/data/`. This is a prototype, not a verified competition submission.
+[Open the live demo](https://twiggy-genie-ohol.onrender.com/ui/) · [API documentation](https://twiggy-genie-ohol.onrender.com/docs) · [Architecture](ARCHITECTURE.md)
 
-## Run (Windows PowerShell)
+Twiggy Genie simulates food ordering across a seeded catalogue of 120 restaurants and 3,000 dishes. A browser chat and authenticated MCP tools share the same commerce services. The default chat uses deterministic Python rules and runs without a Gemini key. Orders, delivery and payment amounts are simulated.
 
-From the repository root:
+## Try it in the browser
+
+Register a fresh demo account with Mumbai as the city, vegetarian diet, peanut exclusion and a ₹5,000 budget. Use fictional details. The following conversation tests budget changes and checkout.
+
+| Send | What to check |
+|---|---|
+| Spicy vegetarian food under 300 within 30 minutes, no peanuts | Review the matching dishes and estimated delivery times. |
+| Make it under 200 | The budget becomes ₹199 and earlier filters remain active. |
+| Add the first one | Check the cart subtotal against the selected dish. |
+| Make it two | If the dish costs ₹170, the ₹340 update is rejected and the cart stays unchanged. |
+| Checkout | Review the cart. No order should exist yet. |
+| Yes | Place the simulated order and record its ID. |
+| Where is my order? | Read the latest simulated status. |
+
+Availability depends on the seed data and account profile. Reset clears conversational state. The account cart survives reset.
+
+## Remote MCP walkthrough
+
+1. Register a separate demo account as above. Use [Swagger](https://twiggy-genie-ohol.onrender.com/docs) to call `POST /api/login` with that account's email and password. Copy the returned token privately.
+2. Run `npx @modelcontextprotocol/inspector` locally. Choose Streamable HTTP and enter `https://twiggy-genie-ohol.onrender.com/mcp`. Supply the HTTP header `Authorization: Bearer <token>`. If the client has a dedicated bearer-token field, enter only the token.
+3. Connect and list tools. Run `view_cart` with `{}`. Use an empty test cart.
+4. Run `search_restaurants` with `{"veg_only":true,"max_price":299,"max_eta":30,"min_spice":4}`. Use a returned ID in `get_menu`, for example `{"restaurant_id":"R050"}`. Verify the current dish ID, allergens and price before adding.
+5. For a high-value test, if D1250 is still ₹170 and eligible, call `add_to_cart` with `{"dish_id":"D1250","quantity":12,"request_budget":5000}`. Check the ₹2,040 total with `view_cart`.
+6. Call `preview_order` with `{"request_budget":5000}`. Review the total. After approval, call `place_order` with `{"confirmation_id":"FIRST_ID","confirm_over_2000":false}`, substituting the preview ID.
+7. Expect `SECOND_CONFIRMATION_REQUIRED`. Check that the cart remains intact. After separate approval, call `place_order` with `{"confirmation_id":"SECOND_ID","confirm_over_2000":true}` using the new ID. Verify a single order and empty cart.
+8. Call `track_order` with the returned integer `order_id`. For a cancellation test, call `cancel_order` while the order is still PLACED or ACCEPTED. Hide tokens and confirmation IDs in recordings.
+
+The other cart tools are `update_cart` (set absolute quantity, zero removes) and `clear_cart` (remove all items).
+
+## Run locally
+
+From the repository root in PowerShell, using Python 3.12 and a fresh checkout with the bundled seed files, run the following commands. Keep the generated secret private.
 
 ```powershell
 cd backend
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
-Edit `.env`: replace JWT_SECRET with the generated secret, set GEMINI_API_KEY for chat, and leave ENABLE_EVAL_TOKENS=true only in the evaluation environment. Never commit `.env`. Python 3.11+ recommended.
-
-```powershell
+python -m pip install -r requirements.txt
+$env:JWT_SECRET = python -c "import secrets; print(secrets.token_hex(32))"
+$env:DATABASE_URL = "sqlite:///./twiggy.db"
+$env:ENABLE_EVAL_TOKENS = "false"
 python -m app.seed
-uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-- Web UI: http://127.0.0.1:8000/ui/
-- API docs: http://127.0.0.1:8000/docs
-- MCP: http://127.0.0.1:8000/mcp (Streamable HTTP, bearer token)
-- Health: http://127.0.0.1:8000/health
+Open [local chat](http://127.0.0.1:8000/ui/) or [local Swagger](http://127.0.0.1:8000/docs). A new JWT secret invalidates previously issued tokens.
 
-Register in the UI or POST `/api/register` with email, password, diet, allergens, city, address and budget. Login via `/api/login`. Diet values: veg, jain, eggetarian, nonveg. Use `Authorization: Bearer <token>` for API and MCP requests.
+## Reproduce the checks
 
-## Evaluation token
+Run from the repository root after seeding local SQLite. Each command uses the backend virtual environment.
 
 ```powershell
-$body = @{diet='veg';allergens=@('peanut');city='Mumbai';budget=500} | ConvertTo-Json
-$t = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/eval/token -ContentType 'application/json' -Body $body
-$t.token
+.\backend\.venv\Scripts\python.exe evals\verify19.py
+.\backend\.venv\Scripts\python.exe evals\check_local.py
+.\backend\.venv\Scripts\python.exe check_public.py https://twiggy-genie-ohol.onrender.com
 ```
 
-Each request creates a new isolated user. Enable this endpoint on the evaluator deployment; disable it on any non-evaluation deployment. Add rate limiting and HTTPS before public exposure. Use the token in your MCP client as the Authorization bearer header. Test with MCP Inspector or a compatible remote MCP client; the client must support custom bearer headers. No external client verification has been performed yet.
+| Scope | Observed result | Interpretation |
+|---|---|---|
+| Seeded service checks | 40 distinct prompts, 24 recommendation results, 16 expected no-match results | All 40 implemented assertions passed. The high-value confirmation test passed separately. |
+| Local API evaluation | 40 rows, 13 distinct prompts, 17 passes, 23 pending review, 0 explicit failures | 42.5% of rows automatically verified. The separate eight-turn scenario passed. |
+| Public smoke check | Health, UI, registration and two chat turns passed. Unauthenticated MCP returned 401 and evaluation token creation returned 403. Authenticated discovery listed 10 tools. | Discovery verified. Remote interactive checkout requires a separate Inspector run. |
 
-## Tools
+The two evaluation suites measure different behaviours. A correct empty result means the seeded catalogue had no eligible match under the tested criteria. The service checks reuse some project logic and cannot establish general conversational accuracy. The public check creates a demo account and places no order.
 
-`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`; additional `update_cart`, `clear_cart` support edits. Search filters apply to matching safe dishes. Preview returns a five-minute confirmation ID bound to user and cart; show the preview and obtain user consent before calling place_order. Above ₹2,000 the explicit `confirm_over_2000` flag is required. User budget is still enforced. The server cannot independently prove a third-party client's human consent; the client must obtain it. Genie gates placement on an actual yes message; for >₹2,000 it requires `yes confirm`.
+## Deployment
 
-## Evals and tests
-
-From repository root, with server running and Gemini key configured:
-
-```powershell
-python evals/run.py --limit 25
-cd backend
-pytest -v
-```
-
-The eval runner makes live Gemini requests (cost and quota apply) and writes `evals/results.json`. Its success checks are heuristic, incomplete, and not official scores; cost is not measured. Inspect traces and failures manually. No evaluation results are preclaimed. Tests use the configured database; use a disposable SQLite file for testing.
-
-## Limitations and next steps
-
-- ETA uses city-centre coordinates as a documented approximation, not actual address geocoding. Implement address geocoding or user coordinates for accurate ETA. `is_open` is the dataset's authoritative availability flag; opening hours are displayed, not enforced against wall-clock time.
-- Agent history and pending confirmation are in memory, one conversation per user, single worker only. Use persistent shared state for production. The SSE endpoint streams tool events and the final reply, not token-by-token text.
-- Natural-language constraints are partly interpreted by the LLM; a small set of explicit allergy/diet/budget phrases are also enforced in code. Extend parsing and eval coverage before relying on it. Dataset allergen metadata is not a real-world safety guarantee.
-- No bonus features or deployment configured. Add migrations, concurrency tests, rate limiting, production secrets and deployment configuration before public release.
-- Dependencies and MCP integration need verification in your environment. This package has not been end-to-end tested here.
+The Render Blueprint uses Docker and PostgreSQL. The cloud entry point seeds an empty database, disables evaluation-token creation and runs a single worker. Keep the database URL, JWT secret and optional provider keys outside Git. See [ARCHITECTURE.md](ARCHITECTURE.md) for limits and state management.
