@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <html>
     <head>
         <meta charset="utf-8">
@@ -39,11 +39,28 @@
                         <button onclick="resetChat()">Reset conversation</button>
                         <button onclick="logout()">Log out</button>
                     </div>
-                    <aside>
-                        <h2>Live cart</h2>
-                        <pre id="cart"></pre>
-                        <h3>Tool trace</h3>
-                        <pre id="trace"></pre>
+                    <aside class="cart-panel">
+
+                    <div class="cart-header">
+                        <h2>My Cart</h2>
+                        <span id="cart-count">0 items</span>
+                    </div>
+
+                    <div id="cart" aria-live="polite"></div>
+
+                        <div id="cart-summary" hidden>
+
+                            <div class="cart-total">
+                                    <span>Order Total</span>
+                                    <strong id="cart-total">₹0</strong>
+                            </div>
+
+                            </div>
+
+                                <div class="activity-panel">
+                                <h3>Agent Activity</h3>
+                                <pre id="trace"></pre>
+                            </div>
                     </aside>
                 </div>
             </section>
@@ -52,4 +69,48 @@
         <script src="app.js"></script>
     </body>
 </html>
+ -->
 
+
+
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie · Order food</title>
+<link rel="stylesheet" href="style.css?v=17">
+<header><b><span class="logo">✳</span> Twiggy Genie</b><nav hidden id="nav"><small id="mode"></small><button id="reset">New chat</button><button id="logout">Log out</button></nav></header>
+<div role="alert" id="error" hidden></div>
+<form id="auth" class="panel">
+  <small>TWIGGY GENIE</small><h1 id="title">Welcome back</h1>
+  <label>Email<input type="email" id="email" required autocomplete="username"></label>
+  <label>Password<input type="password" id="password" required minlength="8"></label>
+  <fieldset id="profile" hidden disabled>
+    <label>City<input id="city" value="Mumbai" required></label>
+    <label>Diet<select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label>
+    <label>Allergens, separated by commas<input id="allergens"></label>
+    <label>Budget in ₹<input type="number" id="budget" value="500" min="1" required></label>
+    <label>Address<input id="address"></label>
+  </fieldset>
+  <button class="primary" id="signin">Sign in</button><button type="button" id="switch">Create an account</button>
+</form>
+<main hidden id="app">
+<section class="panel chat">
+  <div id="messages" role="log" aria-label="Conversation"></div>
+  <div id="loading" role="status" hidden>Genie is working <span>•••</span></div>
+  <div class="composer">
+    <div class="row" id="suggestions"></div>
+    <form id="chat"><input id="message" aria-label="Ask Genie" placeholder="Ask for a dish, budget or delivery time…" maxlength="1000" required autocomplete="off"><button class="primary">Send ↑</button></form>
+  </div>
+</section>
+<aside>
+  <section class="panel pad" id="tracking" hidden aria-live="polite"></section>
+  <section class="panel pad"><div class="row split"><h2>Your cart</h2><small id="count"></small></div>
+    <div id="cart" aria-live="polite"></div>
+  </section>
+  <details class="panel pad"><summary>Recent activity</summary><ol id="trace"></ol></details>
+  <footer>Demo orders · Delivery times are simulated</footer>
+</aside>
+</main>
+<script src="app.js?v=17"></script>
+</html>

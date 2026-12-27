@@ -113,9 +113,25 @@ def update(db,user,dish_id,quantity,request_budget=None):
     if not i: raise HTTPException(404,'Cart item not found')
     d=db.get(Dish,dish_id)
     if quantity:
-        restaurant(db,user,d.restaurant_id,True); safe(user,d)
-        budget(user,view(db,user)['total']-d.price*i.quantity+d.price*quantity,request_budget)
-        i.quantity=quantity
+
+    # Validate only when increasing quantity
+        if quantity > i.quantity:
+
+            restaurant(db, user, d.restaurant_id, True)
+
+            safe(user, d)
+
+            current_total = view(db, user)["total"]
+
+            new_total = (
+                current_total
+                - d.price * i.quantity
+                + d.price * quantity
+            )   
+
+            budget(user, new_total, request_budget)
+
+        i.quantity = quantity
     else:
         db.delete(i); db.flush()
         if not db.query(CartItem).filter_by(cart_id=c.id).first(): db.delete(c)

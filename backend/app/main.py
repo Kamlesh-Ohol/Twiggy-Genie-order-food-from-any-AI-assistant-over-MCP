@@ -11,7 +11,7 @@ from .auth import router, current_user, SECRET
 from .mcp.server import mcp, current_uid
 from .services.tools import execute, TOOLS
 from .agent.genie import router as agent_router
-
+from .agent.local_api import router as local_router
 mcp_app=mcp.streamable_http_app()
 
 @asynccontextmanager
@@ -43,6 +43,7 @@ async def authenticate_mcp(request,call_next):
 
 app.include_router(router)
 app.include_router(agent_router)
+app.include_router(local_router)
 @app.get('/health')
 def health(): return {'status':'healthy'}
 

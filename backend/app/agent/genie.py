@@ -19,6 +19,7 @@ from ..auth import current_user
 from ..database import get_db
 from ..models import User
 from ..services.tools import TOOLS, execute
+from .local import respond
 
 router=APIRouter(prefix='/api/genie')
 # In-memory conversation state; one conversation per authenticated user.
@@ -47,23 +48,63 @@ def declarations():
         out.append({'name':name,'description':name.replace('_',' '),'parametersJsonSchema':schema.model_json_schema()})
     return out
 
+# def gemini(contents):
+#     key=os.getenv('GEMINI_API_KEY','')
+#     if not key: 
+#           raise HTTPException(503,'Set GEMINI_API_KEY in backend/.env for Genie chat')
+#     model=os.getenv('GEMINI_MODEL','gemini-3.5-flash')
+#     url=f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+#     try:
+#         res=httpx.post(url,headers={'x-goog-api-key':key},json={'systemInstruction':{'parts':[{'text':SYSTEM}]},'contents':contents,'tools':[{'functionDeclarations':declarations()}]},timeout=60)
+#         res.raise_for_status()
+#         return res.json()['candidates'][0]['content']
+#     except (httpx.HTTPError,KeyError,IndexError) as e:
+#         raise HTTPException(502,'Gemini request failed; check API key, quota and model') from e
+
 def gemini(contents):
-    key=os.getenv('GEMINI_API_KEY','')
-    if not key: raise HTTPException(503,'Set GEMINI_API_KEY in backend/.env for Genie chat')
-    model=os.getenv('GEMINI_MODEL','gemini-3.5-flash')
-    url=f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+    key = os.getenv('GEMINI_API_KEY', '')
+
+    if not key:
+        raise HTTPException(503, 'Set GEMINI_API_KEY in backend/.env')
+
+    model = os.getenv('GEMINI_MODEL', 'gemini-3.5-flash')
+
+    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+
+    headers = {
+        'x-goog-api-key': key
+    }
+
+    payload = {
+        'systemInstruction': {
+            'parts': [{'text': SYSTEM}]
+        },
+        'contents': contents,
+        'tools': [
+            {'functionDeclarations': declarations()}
+        ]
+    }
+
+    data = request_with_retry(url, headers, payload)
+
     try:
-        res=httpx.post(url,headers={'x-goog-api-key':key},json={'systemInstruction':{'parts':[{'text':SYSTEM}]},'contents':contents,'tools':[{'functionDeclarations':declarations()}]},timeout=60)
-        res.raise_for_status()
-        return res.json()['candidates'][0]['content']
-    except (httpx.HTTPError,KeyError,IndexError) as e:
-        raise HTTPException(502,'Gemini request failed; check API key, quota and model') from e
+        return data['candidates'][0]['content']
+
+    except (KeyError, IndexError, TypeError) as e:
+        raise HTTPException(
+            502, 'Invalid Gemini response'
+        ) from e
+
+
 
 def lock_for(uid):
     with registry_lock: return locks.setdefault(uid,threading.Lock())
 
 def run_chat(db,user,message,generate=gemini,emit=None):
     with lock_for(user.id):
+        if os.getenv("GENIE_MODE","local") == "local" and generate is gemini:
+            
+            return respond(db,user,message,states.setdefault(user.id,{}),emit)
         state=states.setdefault(user.id,{'history':[],'pending':None,'budget':None,'allergens':set(),'diet':None})
         trace=[]
         # Explicit constraints in the conversation supplement the saved profile.
@@ -85,7 +126,11 @@ def run_chat(db,user,message,generate=gemini,emit=None):
         # Confirmation is handled by application code, not model-generated tool calls.
         if message.strip().lower() in ('yes','yes confirm','confirm','confirm order') and state['pending']:
             p=state['pending']
-            result=execute(db,effective,'place_order',{'confirmation_id':p['confirmation_id'],'confirm_over_2000':message.strip().lower()=='yes confirm'})
+            # result=execute(db,effective,'place_order',{'confirmation_id':p['confirmation_id'],'confirm_over_2000':message.strip().lower()=='yes confirm'})
+            result=execute(db,effective,'place_order',{'confirmation_id':p['confirmation_id'],'confirm_over_2000':'status' in p and message.strip().lower()=='yes confirm'})
+            if 'confirmation_id' in result:
+                state['pending']=result
+                return dict(reply=f"Confirm ₹{result['total']} again with yes confirm.",trace=[],cart=execute(db,effective,'view_cart',{}))
             state['pending']=None; state['budget']=None
             state['history'].append({'role':'user','parts':[{'text':message}]})
             state['history'].append({'role':'model','parts':[{'text':f"Order {result['order_id']} placed."}]})
@@ -106,7 +151,8 @@ def run_chat(db,user,message,generate=gemini,emit=None):
                     cart=state['pending']['cart']
                     lines=', '.join(f"{i['quantity']} × {i['name']}" for i in cart['items'])
                     reply+=f"\nCart: {lines}. Total ₹{cart['total']}. "
-                    reply+=('Reply YES CONFIRM to place this order above ₹2,000.' if cart['total']>2000 else 'Reply yes to place the order.')
+                    # reply+=('Reply YES CONFIRM to place this order above ₹2,000.' if cart['total']>2000 else 'Reply yes to place the order.')
+                    reply+=('Reply yes, then approve the second prompt above ₹2,000.' if cart['total']>2000 else 'Reply yes to place the order.')
                 return {'reply':reply,'trace':trace,'cart':execute(db,effective,'view_cart',{})}
             parts=[]
             for call in calls:
@@ -136,68 +182,61 @@ def request_with_retry(url, headers, payload):
     max_attempts = 3
 
     for attempt in range(max_attempts):
-
         try:
             res = httpx.post(
                 url,
                 headers=headers,
                 json=payload,
-                timeout=60
+                timeout=30
             )
 
             if res.status_code == 429:
                 raise HTTPException(
-                    status_code=429,
-                    detail="Gemini rate limit reached. Check API quota."
+                    429,
+                    "Gemini rate limit reached. Check API quota."
                 )
 
-            if res.status_code == 503:
+            if res.status_code in (500, 502, 503, 504):
 
                 if attempt == max_attempts - 1:
                     raise HTTPException(
-                        status_code=503,
-                        detail="Gemini is temporarily unavailable."
+                        503,
+                        "Gemini is temporarily unavailable."
                     )
 
-                delay = (2 ** attempt) + random.random()
-
-                logger.warning(
-                    "Gemini unavailable. Retrying in %.2f seconds",
-                    delay
-                )
-
-                time.sleep(delay)
-                continue
-
-            res.raise_for_status()
-            request_with_retry(url, headers, payload)
-
-            return res.json()
+            else:
+                res.raise_for_status()
+                return res.json()
 
         except httpx.TimeoutException as e:
-            raise HTTPException(
-                status_code=504,
-                detail="Gemini request timed out."
-            ) from e
+            if attempt == max_attempts - 1:
+                raise HTTPException(
+                    504, "Gemini request timed out."
+                ) from e
 
         except httpx.HTTPStatusError as e:
-            logger.error(
-                "Gemini HTTP error: %s",
-                e.response.status_code
-            )
-
             raise HTTPException(
-                status_code=502,
-                detail="Gemini request failed."
+                502, "Gemini request rejected."
             ) from e
 
         except httpx.RequestError as e:
+            if attempt == max_attempts - 1:
+                raise HTTPException(
+                    502, "Unable to connect to Gemini."
+                ) from e
+
+        except ValueError as e:
             raise HTTPException(
-                status_code=502,
-                detail="Unable to connect to Gemini."
+                502, "Invalid Gemini response."
             ) from e
 
+        delay = (2 ** attempt) + random.random()
 
+        logger.warning(
+            "Retrying Gemini in %.2f seconds", delay
+        )
+
+        time.sleep(delay)
 
 
 

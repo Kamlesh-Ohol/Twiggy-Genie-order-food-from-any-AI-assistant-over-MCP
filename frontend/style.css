@@ -63,3 +63,438 @@ pre{
         grid-template-columns:1fr
     }
 }
+/* ======================================
+   Live Cart Panel
+====================================== */
+
+.cart-panel {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #d9e0d8;
+    min-width: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.cart-header h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #18241d;
+}
+
+#cart-count {
+    background: #e8f5ec;
+    color: #235b3b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#cart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* ======================================
+   Individual Product Cards
+====================================== */
+
+.cart-item {
+    background: #f8faf8;
+    border: 1px solid #e0e8e1;
+    border-radius: 12px;
+    padding: 16px;
+    transition: background 0.2s ease;
+}
+
+.cart-item:hover {
+    background: #f0f6f1;
+}
+
+.cart-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.cart-item-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #18241d;
+    overflow-wrap: anywhere;
+}
+
+.cart-item-price {
+    font-size: 17px;
+    color: #235b3b;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cart-item-details {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #637168;
+}
+
+.cart-item-quantity {
+    display: inline-block;
+    margin-top: 12px;
+    background: #e4efe6;
+    color: #235b3b;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ======================================
+   Cart Summary
+====================================== */
+
+#cart-summary {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed #b9c5bb;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#cart-total {
+    font-size: 22px;
+    color: #235b3b;
+}
+
+
+/* ======================================
+   Empty Cart
+====================================== */
+
+.empty-cart {
+    text-align: center;
+    padding: 32px 12px;
+    background: #f8faf8;
+    border: 1px dashed #c8d6ca;
+    border-radius: 12px;
+}
+
+.empty-cart-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.empty-cart h4 {
+    margin: 8px 0;
+    color: #235b3b;
+    font-size: 17px;
+}
+
+.empty-cart p {
+    margin: 0;
+    color: #68776d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ======================================
+   Agent Activity
+====================================== */
+
+.activity-panel {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e8e1;
+}
+
+.activity-panel h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+#trace {
+    background: #f5f7f5;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #526458;
+    max-height: 220px;
+    overflow: auto;
+}
+
+#trace:empty {
+    display: none;
+}
+
+
+/* ======================================
+   Responsive Layout
+====================================== */
+
+.layout > div {
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+
+    .cart-panel {
+        padding: 16px;
+    }
+
+    .cart-item {
+        padding: 14px;
+    }
+
+    .cart-item-name {
+        font-size: 15px;
+    }
+
+    .cart-item-price {
+        font-size: 16px;
+    }
+
+    #cart-total {
+        font-size: 20px;
+    }
+
+    main {
+        padding: 12px;
+    }
+}
+/* ======================================
+   Interactive Cart Controls
+====================================== */
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    gap: 12px;
+}
+
+
+/* Quantity selector */
+
+.quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c5d8ca;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* Plus and minus buttons */
+
+.quantity-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    background: #ffffff;
+    color: #235b3b;
+    border: none;
+    border-radius: 0;
+    font-size: 21px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.quantity-btn:hover {
+    background: #235b3b;
+    color: white;
+}
+
+.quantity-btn:active {
+    background: #183f29;
+}
+
+
+/* Quantity display */
+
+.quantity-value {
+    min-width: 38px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #18241d;
+    user-select: none;
+}
+
+
+/* Remove button */
+
+.remove-btn {
+    background: transparent;
+    color: #b42318;
+    border: 1px solid #efc7c4;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.remove-btn:hover {
+    background: #fef2f2;
+    border-color: #b42318;
+}
+
+.remove-btn:active {
+    background: #fee2e2;
+}
+
+
+/* Disabled controls */
+
+.quantity-btn:disabled,
+.remove-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* Keyboard accessibility */
+
+.quantity-btn:focus-visible,
+.remove-btn:focus-visible {
+    outline: 2px solid #235b3b;
+    outline-offset: -3px;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .quantity-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .quantity-value {
+        min-width: 42px;
+    }
+
+    .remove-btn {
+        padding: 10px 14px;
+    }
+
+}
+
+
+
+
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#193b31;--green:#125a43;--line:#dfe6dd;--soft:#edf4ea;--muted:#586c62}
+body{margin:0;background:#f5f6ef;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+header,main,#error{max-width:1240px;margin:auto;padding:0 3vw}
+header,nav,.row,#chat,header b{display:flex;align-items:center;gap:10px}
+header,.split{justify-content:space-between}
+header{min-height:78px;flex-wrap:wrap}
+header b{font-size:21px;letter-spacing:-.8px}
+.logo{display:grid;place-items:center;background:#faac62;border-radius:13px;height:39px;width:39px;font-size:31px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:12px;padding:11px;min-width:0}
+button{cursor:pointer;font-size:14px;font-weight:650;padding:10px 14px}
+button:hover{background:var(--soft);border-color:#87ac94}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #db8039;outline-offset:2px}
+.primary{background:var(--green);color:white;border-color:transparent}
+.primary:hover{background:#093d30}
+.panel{background:white;border:1px solid var(--line);border-radius:21px;box-shadow:0 6px 23px #213b2506}
+.pad{padding:20px}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(322px,1fr);gap:20px;padding-bottom:30px}
+aside{display:grid;align-content:start;gap:15px;min-width:0}
+.chat{display:flex;flex-direction:column;height:calc(100dvh - 106px);min-height:460px;position:sticky;top:12px;overflow:hidden}
+#messages{flex:1;overflow:auto;padding:22px;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1{letter-spacing:-1.3px;font-size:clamp(26px,3vw,38px);line-height:1.12;margin:10px 0}
+h2{font-size:20px;letter-spacing:-.6px}
+h3{font-size:16px}
+small,footer,li{color:var(--muted);font-size:13px}
+small{display:block}
+footer{text-align:center}
+.hero{background:#e5efdd;border-radius:16px;padding:26px;position:relative;overflow:hidden}
+.hero p,.hero h1{max-width:70%}
+.hero svg{width:28%;position:absolute;right:2%;top:50%;transform:translateY(-50%)}
+.hero small,#mode,#count{font-weight:700;letter-spacing:.7px}
+.me,.reply{margin:15px 0;white-space:pre-wrap}
+.me{background:var(--green);color:white;width:fit-content;margin-left:auto;padding:11px 16px;border-radius:17px 17px 3px 17px;max-width:90%}
+.reply{border-left:3px solid #f2aa60;padding:3px 12px}
+.row{flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin:10px 0}
+.dish{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:15px;padding:15px;background:#fafbf8}
+.dish .row{margin-top:auto;padding-top:8px}
+.dish strong{font-size:19px}
+.dish button{background:var(--soft);color:var(--green)}
+.dish button:hover{background:#d8e9d7}
+.composer{border-top:1px solid var(--line);padding:15px}
+#suggestions{margin-bottom:10px;gap:6px}
+#suggestions button{font-size:12px;border-radius:24px;padding:7px 11px}
+#message{flex:1;background:#f8faf6}
+#loading{padding:8px 20px;color:var(--muted)}
+#loading span{animation:pulse .75s ease infinite alternate}
+@keyframes pulse{to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){#loading span{animation:none}}
+.item,.total{border-top:1px solid var(--line);margin-top:15px;padding-top:15px;overflow-wrap:anywhere}
+.item button{padding:6px 12px}
+.item .row:last-child{margin-top:10px}
+.remove{margin-left:auto;border:none;color:#aa3728}
+.total{font-size:19px;font-weight:700}
+#cart>.primary,#auth button,progress{width:100%;margin-top:14px}
+progress{accent-color:var(--green)}
+#cart p{color:var(--muted);padding:22px 0}
+summary{cursor:pointer;font-weight:650}
+#trace{padding-left:20px;overflow-wrap:anywhere}
+#error{background:#ffe5d9;color:#842e1a;padding-block:10px;position:sticky;top:0;z-index:2}
+#auth{max-width:430px;margin:5vh auto;padding:30px}
+fieldset{padding:0;margin:0;border:none}
+label{display:grid;gap:4px;margin-top:12px;font-size:14px}
+@media(max-width:800px){
+ main{grid-template-columns:1fr;gap:12px}
+ .chat{position:static;height:70dvh}
+ header{padding-block:10px}
+ #messages,.pad,.composer{padding:14px}
+ .hero{padding:16px}
+ .hero p{font-size:14px}
+ #mode{display:none}
+ nav{gap:4px}
+ nav button{font-size:12px;padding:8px}
+ #auth{margin:3vw}
+}

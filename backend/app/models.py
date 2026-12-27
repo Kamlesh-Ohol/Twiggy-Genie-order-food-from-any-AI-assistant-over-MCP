@@ -60,7 +60,8 @@ class Confirmation(Base):
     cart_hash: Mapped[str] = mapped_column(String)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     used: Mapped[bool] = mapped_column(Boolean, default=False)
-    extra_confirmed: Mapped[bool] = mapped_column(Boolean, default=False)
+    # extra_confirmed: Mapped[bool] = mapped_column(Boolean, default=False)
+    extra_confirmed: Mapped[bool] = mapped_column(Boolean,default=False,nullable=False)
     request_budget: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 class Order(Base):
